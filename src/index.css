@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Lavishly+Yours&display=swap');
+@import 'tailwindcss';
+
+@theme {
+	--font-cursive: 'Edu NSW ACT Cursive', cursive;
+}
+
+.ruslan-display-regular {
+	font-family: 'Ruslan Display', sans-serif;
+	font-weight: 400;
+	font-style: normal;
+}
+
+/* Mover de inicio a fin */
+@keyframes marquee {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(0%);
+	}
+}
+/* Carrusel linea recta hacia adelante*/
+.animate-marquee {
+	animation: marquee 15s linear infinite;
+}
+/* Carrusel linea recta hacia atras*/
+.animate-marquee-reverse {
+	animation: marquee 15s linear infinite reverse;
+}
+
+/* Rotar Estrella 360 */
+@keyframes rotate360 {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+/* Rotar Estrella 360 hacia derecha */
+.marquee-star1 {
+	animation: rotate360 10s linear infinite;
+	transform-origin: center;
+}
+/* Rotar Estrella 360 hacia izquierda */
+.marquee-star2 {
+	animation: rotate360 10s linear infinite reverse;
+	transform-origin: center;
+}
+
+@keyframes puff {
+	0% {
+		transform: translate(-50%, -50%) scale(0.5);
+		opacity: 0.8;
+	}
+	50% {
+		transform: translate(-60%, -50%) scale(1);
+		opacity: 0.5;
+	}
+	100% {
+		transform: translate(-70%, -50%) scale(1.5);
+		opacity: 0;
+	}
+}
+
+/* styles.css */
+.smoke-text {
+	font-size: 3em; /* Ajusta el tamaño para que el efecto sea visible */
+	color: #ffffff; /* Color base del texto */
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
+		/* Resplandor blanco suave */ 0 0 10px rgba(255, 255, 255, 0.4),
+		0 0 15px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.2);
+	animation: smoke-effect 3s infinite alternate ease-in-out,
+		float-up 6s infinite alternate ease-in-out; /* Animación de flotar */
+	filter: blur(0.8px); /* Ligeramente borroso para el efecto de humo */
+	transform: scale(1); /* Asegura que la escala inicial sea 1 */
+	opacity: 0.9; /* Opacidad inicial */
+}
+
+@keyframes smoke-effect {
+	0% {
+		text-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
+			0 0 10px rgba(255, 255, 255, 0.4);
+		transform: scale(1) translate(0, 0);
+		filter: blur(0.8px);
+		opacity: 0.9;
+	}
+	50% {
+		text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+			0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+		transform: scale(1.05) translate(5px, -5px); /* Pequeño movimiento y escala */
+		filter: blur(1.5px); /* Más borroso */
+		opacity: 0.7;
+	}
+	100% {
+		text-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
+			0 0 10px rgba(255, 255, 255, 0.4);
+		transform: scale(1) translate(-5px, 0);
+		filter: blur(0.8px);
+		opacity: 0.9;
+	}
+}
+
+@keyframes float-up {
+	0% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	33% {
+		transform: translateY(-5px) rotate(1deg);
+	}
+	66% {
+		transform: translateY(5px) rotate(-1deg);
+	}
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+}
